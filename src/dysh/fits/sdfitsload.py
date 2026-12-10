@@ -18,6 +18,8 @@ from astropy.utils.masked import Masked
 if TYPE_CHECKING:
     from numpy.typing import ArrayLike
 
+from dysh.fits.core import swap_byte_order_ndarray
+
 from ..log import logger
 from ..spectra.spectrum import Spectrum
 from ..util import select_from, uniq
@@ -324,6 +326,8 @@ class SDFITSLoad:
                     with fitsio.FITS(self._filename) as fits_file:
                         data = fits_file[i].read(columns=columns_to_read)
                 logger.debug(f"   fitsio returned {len(data)} rows")
+                with Benchmark("   swap byte order", logger=logger.debug):
+                    data = swap_byte_order_ndarray(data)
                 with Benchmark("   pd.DataFrame", logger=logger.debug):
                     df = pd.DataFrame(data)
             else:
@@ -742,6 +746,7 @@ class SDFITSLoad:
                 cols_to_load = available_cols
 
             data = fits_file[hdu_index].read(columns=cols_to_load, rows=rows_array)
+            data = swap_byte_order_ndarray(data)
 
             # Convert to DataFrame
             result = {}
