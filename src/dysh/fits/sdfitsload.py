@@ -331,7 +331,9 @@ class SDFITSLoad:
                 with Benchmark("   pd.DataFrame", logger=logger.debug):
                     df = pd.DataFrame(data)
             else:
-                df = pd.DataFrame(np.lib.recfunctions.drop_fields(self._hdu[i].data, skipindex))
+                data = np.lib.recfunctions.drop_fields(self._hdu[i].data, skipindex)
+                data = swap_byte_order_ndarray(data)
+                df = pd.DataFrame(data)
             # Select columns that are strings, decode them and remove white spaces.
             # The fitsio_unicode_patch handles latin-1 decoding automatically
             # Include "string" to avoid pandas deprecation warning.
