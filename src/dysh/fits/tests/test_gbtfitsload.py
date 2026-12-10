@@ -230,11 +230,14 @@ class TestGBTFITSLoad:
         for col in table.names:
             if col not in ["DATA"]:
                 try:
-                    ps.meta[col]
+                    var = ps.meta[col]
                 except KeyError:
                     continue
                 try:
-                    assert ps.meta[col] == pytest.approx(table[col][0], 1e-3)
+                    if not isinstance(var, str):
+                        assert ps.meta[col] == pytest.approx(table[col][0], 1e-3)
+                    else:
+                        assert ps.meta[col] == table[col][0]
                 except AssertionError:
                     print(f"{col} fails: {ps.meta[col]}, {table[col][0]}")
 
