@@ -407,8 +407,8 @@ class TestSparrow3FormatCompat:
         assert df_read["ELEVATION"].iloc[0] == pytest.approx(30.75)
 
         # SIG/CAL should be T/F booleans
-        assert df_read["SIG"].iloc[0] is True  # read_index converts T→True
-        assert df_read["CAL"].iloc[0] is False  # read_index converts F→False
+        assert bool(df_read["SIG"].iloc[0]) is True  # read_index converts T→True
+        assert bool(df_read["CAL"].iloc[0]) is False  # read_index converts F→False
 
     def test_nsave_defaults_to_minus_one(self, tmp_path, sample_metadata, sample_dataframe):
         """Test that NSAVE defaults to -1 (matching sparrow3)."""

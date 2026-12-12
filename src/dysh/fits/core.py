@@ -6,6 +6,7 @@ __all__ = [
     "ColDef",
     "default_sdfits_columns",
     "summary_column_definitions",
+    "swap_byte_order_ndarray",
 ]
 
 
@@ -208,3 +209,29 @@ def summary_column_definitions():
     }
 
     return col_defs
+
+
+def swap_byte_order_ndarray(array):
+    """ """
+
+    import sys
+
+    import numpy as np
+
+    new_dt = []
+    new_data = []
+    for col in array.dtype.names:
+        if array[col].dtype.byteorder == ">" and sys.byteorder == "little":
+            nd = array[col].byteswap()
+            nd = nd.view(nd.dtype.newbyteorder("="))
+            new_data.append(nd)
+            new_dt.append((col, array[col].dtype.newbyteorder("=")))
+        else:
+            new_data.append(array[col])
+            new_dt.append((col, array[col].dtype))
+
+    new_array = np.ndarray(shape=array.shape, dtype=new_dt)
+    for i, col in enumerate(array.dtype.names):
+        new_array[col] = new_data[i]
+
+    return new_array
