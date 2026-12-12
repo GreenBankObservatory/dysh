@@ -7,9 +7,13 @@ Version 1.2.0
 
 .. _v1-2-0-bugfixes:
 
+- ``getfs`` fails when using channel keyword (`#1162 <https://github.com/GreenBankObservatory/dysh/issues/1162>`_)
+- Lazy loading would not load required columns (`#1158 <https://github.com/GreenBankObservatory/dysh/issues/1158>`_)
+- Line query would ignore chemichal name (`#1151 <https://github.com/GreenBankObservatory/dysh/issues/1151>`_)
 - Avoids updating the RADESYS column (`#1140 <https://github.com/GreenBankObservatory/dysh/issues/1140>`_)
 - Prints the correct hour angle in plots when the coordinates are not Equatorial (`#1126 <https://github.com/GreenBankObservatory/dysh/issues/1126>`_)
-
+- Uses accurate math to compute the noise diode temperature (`#1065 <https://github.com/GreenBankObservatory/dysh/issues/1065>`_)
+- Waterfall plots now display the cursor coordinates (`#693 <https://github.com/GreenBankObservatory/dysh/issues/693>`_)
 
 .. _v1-2-0-functionality:
 
@@ -17,7 +21,7 @@ Functionality & Enhancements
 ----------------------------
 
 - Writing SDFITS files writes an index file
-- Requires astropy<8.0.0
+- Requires astropy<7.2.4 and numpy<=2.0
 
 
 Verson 1.1.0
