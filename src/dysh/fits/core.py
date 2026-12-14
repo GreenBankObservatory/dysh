@@ -6,6 +6,7 @@ __all__ = [
     "ColDef",
     "default_sdfits_columns",
     "summary_column_definitions",
+    "swap_byte_order_ndarray",
 ]
 
 
@@ -208,3 +209,48 @@ def summary_column_definitions():
     }
 
     return col_defs
+
+
+def swap_byte_order_column(column):
+    """
+    Sawp the byte order for the data and data type
+    of a column in an NDArray.
+    """
+
+    new_column = column.byteswap()
+    new_column = new_column.view(new_column.dtype.newbyteorder("="))
+
+    return new_column
+
+
+def swap_byte_order_ndarray(array):
+    """
+    Swap the byte order for all the columns in an NDArray.
+    """
+
+    import sys
+
+    import numpy as np
+
+    new_dt = []
+    new_data = []
+    for col in array.dtype.names:
+        # Big endian to little.
+        if array[col].dtype.byteorder == ">" and sys.byteorder == "little":
+            nd = swap_byte_order_column(array[col])
+            new_data.append(nd)
+            new_dt.append((col, array[col].dtype.newbyteorder("=")))
+        # Little endian to big.
+        elif array[col].dtype.byteorder == "<" and sys.byteorder == "big":
+            nd = swap_byte_order_column(array[col])
+            new_data.append(nd)
+            new_dt.append((col, array[col].dtype.newbyteorder("=")))
+        else:
+            new_data.append(array[col])
+            new_dt.append((col, array[col].dtype))
+
+    new_array = np.ndarray(shape=array.shape, dtype=new_dt)
+    for i, col in enumerate(array.dtype.names):
+        new_array[col] = new_data[i]
+
+    return new_array
